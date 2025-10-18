@@ -1,0 +1,257 @@
+
+ NX   Running target serve for project dashboard and 2 tasks it depends on:
+
+
+
+> nx run api:build  [existing outputs match the cache, left as is]
+
+Waiting for api:serve:development in another nx process
+
+> nx run dashboard:serve:development
+
+- Generating browser application bundles (phase: setup)...
+[32m✔[39m Browser application bundle generation complete.
+[37m[0m[0m[39m
+[37m[0m[1mInitial chunk files[22m  [2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[0m[39m
+[37m[0m[32mvendor.js[39m[37m            [2m | [22m[2mvendor[22m       [2m | [22m  [36m3.21 MB[39m[37m[2m | [22m[0m[39m
+[37m[0m[32mpolyfills.js[39m[37m         [2m | [22m[2mpolyfills[22m    [2m | [22m[36m238.90 kB[39m[37m[2m | [22m[0m[39m
+[37m[0m[32mstyles.css, styles.js[39m[37m[2m | [22m[2mstyles[22m       [2m | [22m[36m141.83 kB[39m[37m[2m | [22m[0m[39m
+[37m[0m[32mmain.js[39m[37m              [2m | [22m[2mmain[22m         [2m | [22m [36m67.05 kB[39m[37m[2m | [22m[0m[39m
+[37m[0m[32mruntime.js[39m[37m           [2m | [22m[2mruntime[22m      [2m | [22m  [36m6.65 kB[39m[37m[2m | [22m[0m[39m
+[37m[0m[0m[39m
+[37m[0m[1m [22m                    [2m | [22m[1mInitial total[22m[2m | [22m  [1m3.66 MB[22m[0m[39m
+[37m[0m[0m[39m
+[37m[0mBuild at: [1m[37m2025-10-17T23:19:49.094Z[39m[37m[22m - Hash: [1m[37mc8f06318f39c1adf[39m[37m[22m - Time: [1m[37m950[39m[37m[22mms[0m[39m
+[37m[39m
+[37m** Angular Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200/ **[39m
+[37m[39m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m43[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent AppComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m43[0m     AppComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m44[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent LoginComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m44[0m     LoginComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m45[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskListComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m45[0m     TaskListComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m46[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskBoardComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m46[0m     TaskBoardComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m47[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskFormComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m47[0m     TaskFormComponent[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-chart.component.ts[0m:[93m9[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'data' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m9[0m                     [data]="barChartData"[39m[22m
+[1m[31m[7m [0m [91m                    ~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-[39m[22m[1m[31mchart.component.ts[0m:[93m10[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'options' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m10[0m                     [options]="barChartOptions"[39m[22m
+[1m[31m[7m  [0m [91m                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-chart.component.ts[0m:[93m11[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'type' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m11[0m                     [type]="'bar'"></canvas>`[39m[22m
+[1m[31m[7m  [0m [91m                    ~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[37m[39m
+[37m[91m✖[39m[37m Failed to compile.[39m
+[32m✔[39m Browser application bundle generation complete.
+[37m[0m[0m[39m
+[37m[0m[1mInitial chunk files[22m[2m | [22m[1mNames[22m  [2m | [22m[1mRaw size[22m[0m[39m
+[37m[0m[32mruntime.js[39m[37m         [2m | [22m[2mruntime[22m[2m | [22m [36m6.65 kB[39m[37m[2m | [22m[0m[39m
+[37m[0m[0m[39m
+[37m[0m4 unchanged chunks[0m[39m
+[37m[0m[0m[39m
+[37m[0mBuild at: [1m[37m2025-10-17T23:21:47.768Z[39m[37m[22m - Hash: [1m[37medeb216595de7417[39m[37m[22m - Time: [1m[37m400[39m[37m[22mms[0m[39m
+[37m[39m
+[37m[91m✖[39m[37m Failed to compile.[39m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m16[0m:[93m10[0m - [91merror[0m[90m TS2300: [0mDuplicate identifier 'NgChartsModule'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m16[0m import { NgChartsModule } from 'ng2-charts';[39m[22m
+[1m[31m[7m  [0m [91m         ~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m30[0m:[93m10[0m - [91merror[0m[90m TS2300: [0mDuplicate identifier 'NgChartsModule'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m30[0m import { NgChartsModule } from 'ng2-charts';[39m[22m
+[1m[31m[7m  [0m [91m         ~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m45[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent AppComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m45[0m     AppComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m46[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent LoginComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m46[0m     LoginComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m47[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskListComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m47[0m     TaskListComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m48[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskBoardComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m48[0m     TaskBoardComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m49[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskFormComponent is standalone, and cannot [39m[22m[1m[31mbe declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m49[0m     TaskFormComponent[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m69[0m:[93m15[0m - [91merror[0m[90m NG6009: [0mThe `AppComponent` class is a standalone component, which can not be used in the `@NgModule.bootstrap` array. Use the `bootstrapApplication` function for bootstrap instead.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m69[0m   bootstrap: [AppComponent][39m[22m
+[1m[31m[7m  [0m [91m              ~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m  [96mapps/dashboard/src/app/app.module.ts[0m:[93m43[0m:[93m1[0m[39m[22m
+[1m[31m    [7m 43[0m @NgModule({[39m[22m
+[1m[31m    [7m   [0m [96m~~~~~~~~~~~[0m[39m[22m
+[1m[31m    [7m 44[0m   declarations: [[39m[22m
+[1m[31m    [7m   [0m [96m~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m    [7m...[0m [39m[22m
+[1m[31m    [7m 70[0m })[39m[22m
+[1m[31m    [7m   [0m [96m~~[0m[39m[22m
+[1m[31m    [7m 71[0m export class AppModule {}[39m[22m
+[1m[31m    [7m   [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m    The 'bootstrap' array is present on this NgModule.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-chart.component.ts[0m:[93m9[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'data' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m9[0m                     [data]="barChartData"[39m[22m
+[1m[31m[7m [0m [91m                    ~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-chart.component.ts[0m:[93m10[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'options' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m10[0m                     [options]="barChartOptions"[39m[22m
+[1m[31m[7m  [0m [91m                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-chart.component.ts[0m:[93m11[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'type' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m11[0m                     [type]="'bar'"></canvas>`[39m[22m
+[1m[31m[7m  [0m [91m                    ~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[32m✔[39m Browser application bundle generation complete.
+[37m[0m[0m[39m
+[37m[0m[1mInitial chunk files[22m[2m | [22m[1mNames[22m  [2m | [22m[1mRaw size[22m[0m[39m
+[37m[0m[32mruntime.js[39m[37m         [2m | [22m[2mruntime[22m[2m | [22m [36m6.65 kB[39m[37m[2m | [22m[0m[39m
+[37m[0m[0m[39m
+[37m[0m4 unchanged chunks[0m[39m
+[37m[0m[0m[39m
+[37m[0mBuild at: [1m[37m2025-10-17T23:21:55.456Z[39m[37m[22m - Hash: [1m[37m3858e299b96afb66[39m[37m[22m - Time: [1m[37m187[39m[37m[22mms[0m[39m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m44[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent AppComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m44[0m     AppComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m45[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent LoginComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m45[0m     LoginComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m46[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskListComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m46[0m     TaskListComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m47[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskBoardComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m47[0m     TaskBoardComponent,[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m48[0m:[93m5[0m - [91merror[0m[90m NG6008: [0mComponent TaskFormComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m48[0m     TaskFormComponent[39m[22m
+[1m[31m[7m  [0m [91m    ~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/app.module.ts[0m:[93m68[0m:[93m15[0m - [91merror[0m[90m NG6009: [0mThe `AppComponent` class is a standalone component, which can not be used in the `@NgModule.bootstrap` array. Use the `bootstrapApplication` function for bootstrap instead.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m68[0m   bootstrap: [AppComponent][39m[22m
+[1m[31m[7m  [0m [91m              ~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m  [96mapps[39m[22m
+[1m[31m/dashboard/src/app/app.module.ts[0m:[93m42[0m:[93m1[0m[39m[22m
+[1m[31m    [7m 42[0m @NgModule({[39m[22m
+[1m[31m    [7m   [0m [96m~~~~~~~~~~~[0m[39m[22m
+[1m[31m    [7m 43[0m   declarations: [[39m[22m
+[1m[31m    [7m   [0m [96m~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m    [7m...[0m [39m[22m
+[1m[31m    [7m 69[0m })[39m[22m
+[1m[31m    [7m   [0m [96m~~[0m[39m[22m
+[1m[31m    [7m 70[0m export class AppModule {}[39m[22m
+[1m[31m    [7m   [0m [96m~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m    The 'bootstrap' array is present on this NgModule.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-chart.component.ts[0m:[93m9[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'data' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m9[0m                     [data]="barChartData"[39m[22m
+[1m[31m[7m [0m [91m                    ~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-chart.component.ts[0m:[93m10[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'options' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m10[0m                     [options]="barChartOptions"[39m[22m
+[1m[31m[7m  [0m [91m                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[0m[91mError: [39m[31m[0m[96mapps/dashboard/src/app/components/task-chart.component.ts[0m:[93m11[0m:[93m21[0m - [91merror[0m[90m NG8002: [0mCan't bind to 'type' since it isn't a known property of 'canvas'.[39m[22m
+[1m[31m[39m[22m
+[1m[31m[7m11[0m                     [type]="'bar'"></canvas>`[39m[22m
+[1m[31m[7m  [0m [91m                    ~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[37m[39m
+[37m[91m✖[39m[37m Failed to compile.[39m

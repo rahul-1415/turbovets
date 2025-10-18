@@ -1,0 +1,16 @@
+<!-- apps/dashboard/src/app/components/login.component.html -->
+<div class="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-800">
+  <form (ngSubmit)="login()" class="bg-white dark:bg-gray-900 p-6 rounded shadow-md w-80">
+    <h2 class="text-2xl mb-4 text-center text-gray-800 dark:text-gray-100">TurboVets Login</h2>
+    <div class="mb-4">
+      <input [(ngModel)]="email" name="email" type="email" placeholder="Email"
+             class="w-full p-2 border rounded dark:bg-gray-800 dark:text-gray-100" required />
+    </div>
+    <div class="mb-4">
+      <input [(ngModel)]="password" name="password" type="password" placeholder="Password"
+             class="w-full p-2 border rounded dark:bg-gray-800 dark:text-gray-100" required />
+    </div>
+    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Login</button>
+    <div *ngIf="error" class="mt-2 text-red-500 text-center">{{ error }}</div>
+  </form>
+</div>

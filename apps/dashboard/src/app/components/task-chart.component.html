@@ -1,0 +1,41 @@
+import { Component, Input, OnChanges } from '@angular/core';
+import { ChartConfiguration } from 'chart.js';
+import { Task } from '../models/task.model';
+
+@Component({
+  selector: 'app-task-chart',
+  templateUrl: './task-chart.component.html'
+})
+export class TaskChartComponent implements OnChanges {
+  @Input() tasks: Task[] = [];
+
+  barChartType: string = 'bar';
+  barChartData: ChartConfiguration<'bar'>['data'] = {
+    labels: [],
+    datasets: []
+  };
+  barChartOptions: ChartConfiguration<'bar'>['options'] = {
+    responsive: true,
+    plugins: {
+      legend: { display: true }
+    }
+  };
+
+  ngOnChanges() {
+    const statusCounts = this.tasks.reduce((acc, task) => {
+      acc[task.status] = (acc[task.status] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+
+    this.barChartData = {
+      labels: Object.keys(statusCounts),
+      datasets: [
+        {
+          label: 'Tasks by Status',
+          data: Object.values(statusCounts),
+          backgroundColor: ['#3b82f6', '#10b981', '#ef4444']
+        }
+      ]
+    };
+  }
+}

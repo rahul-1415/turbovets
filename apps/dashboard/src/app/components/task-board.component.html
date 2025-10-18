@@ -1,0 +1,42 @@
+<!-- apps/dashboard/src/app/components/task-board.component.html -->
+<div class="p-4 bg-gray-50 dark:bg-gray-800 min-h-screen text-gray-800 dark:text-gray-100">
+  <h2 class="text-xl mb-4">Task Board (Drag & Drop)</h2>
+  <div class="flex space-x-4">
+    <!-- Todo Column -->
+    <div class="flex-1">
+      <h3 class="text-lg mb-2">To Do</h3>
+      <div class="bg-gray-200 dark:bg-gray-700 p-2 rounded min-h-[200px]" 
+           cdkDropList [cdkDropListData]="todoTasks" (cdkDropListDropped)="drop($event, 'TODO')">
+        <div *ngFor="let task of todoTasks" cdkDrag 
+             class="bg-white dark:bg-gray-600 p-2 m-1 rounded shadow cursor-grab">
+          {{ task.title }}
+        </div>
+      </div>
+    </div>
+    <!-- In Progress Column -->
+    <div class="flex-1">
+      <h3 class="text-lg mb-2">In Progress</h3>
+      <div class="bg-gray-200 dark:bg-gray-700 p-2 rounded min-h-[200px]" 
+           cdkDropList [cdkDropListData]="inProgressTasks" (cdkDropListDropped)="drop($event, 'IN_PROGRESS')">
+        <div *ngFor="let task of inProgressTasks" cdkDrag 
+             class="bg-white dark:bg-gray-600 p-2 m-1 rounded shadow cursor-grab">
+          {{ task.title }}
+        </div>
+      </div>
+    </div>
+    <!-- Done Column -->
+    <div class="flex-1">
+      <h3 class="text-lg mb-2">Done</h3>
+      <div class="bg-gray-200 dark:bg-gray-700 p-2 rounded min-h-[200px]" 
+           cdkDropList [cdkDropListData]="doneTasks" (cdkDropListDropped)="drop($event, 'DONE')">
+        <div *ngFor="let task of doneTasks" cdkDrag 
+             class="bg-white dark:bg-gray-600 line-through p-2 m-1 rounded shadow cursor-grab">
+          {{ task.title }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-4">
+    <a routerLink="/" class="text-blue-600 hover:underline">Back to List View</a>
+  </div>
+</div>

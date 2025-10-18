@@ -1,0 +1,85 @@
+<div class="p-4 bg-gray-50 dark:bg-gray-800 min-h-screen text-gray-800 dark:text-gray-100">
+  <!-- Toolbar: Filters and Actions -->
+  <div class="mb-4 flex items-center justify-between">
+    <div class="space-x-2">
+      <select [(ngModel)]="filterStatus" (ngModelChange)="onFilterChange()"
+              class="p-1 rounded bg-white dark:bg-gray-700 text-black dark:text-white">
+        <option value="">All Statuses</option>
+        <option value="TODO">TODO</option>
+        <option value="IN_PROGRESS">IN_PROGRESS</option>
+        <option value="DONE">DONE</option>
+      </select>
+
+      <select [(ngModel)]="filterCategory" (ngModelChange)="onFilterChange()"
+              class="p-1 rounded bg-white dark:bg-gray-700 text-black dark:text-white">
+        <option value="">All Categories</option>
+        <option value="General">General</option>
+        <option value="Bug">Bug</option>
+        <option value="Feature">Feature</option>
+      </select>
+
+      <!-- Dark Mode Toggle Button -->
+      <button (click)="toggleDarkMode()" class="ml-2 px-2 py-1 border rounded">
+        Toggle {{ isDarkMode() ? 'Light' : 'Dark' }}
+      </button>
+    </div>
+
+    <!-- New Task Button -->
+    <button *ngIf="userRole !== 'Viewer'" (click)="newTask()"
+            class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">
+      + New Task
+    </button>
+  </div>
+
+  <!-- Task Table -->
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="border-b border-gray-300 dark:border-gray-700">
+        <th class="cursor-pointer p-2" (click)="onSort('title')">
+          Title <span *ngIf="sortKey==='title'">{{ sortAsc ? '▲' : '▼' }}</span>
+        </th>
+        <th class="cursor-pointer p-2" (click)="onSort('status')">
+          Status <span *ngIf="sortKey==='status'">{{ sortAsc ? '▲' : '▼' }}</span>
+        </th>
+        <th class="cursor-pointer p-2" (click)="onSort('category')">
+          Category <span *ngIf="sortKey==='category'">{{ sortAsc ? '▲' : '▼' }}</span>
+        </th>
+        <th class="p-2">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of filteredTasks" class="border-b border-gray-200 dark:border-gray-700">
+        <td class="p-2">{{ task.title }}</td>
+        <td class="p-2">{{ task.status }}</td>
+        <td class="p-2">{{ task.category || '-' }}</td>
+        <td class="p-2 space-x-2">
+          <button *ngIf="userRole !== 'Viewer'" (click)="markDone(task)"
+                  [disabled]="task.status === 'DONE'"
+                  class="px-2 py-1 rounded bg-blue-500 text-white hover:bg-blue-600 disabled:opacity-50">
+            Mark Done
+          </button>
+          <button *ngIf="userRole !== 'Viewer'" (click)="editTask(task)"
+                  class="px-2 py-1 rounded bg-yellow-500 text-white hover:bg-yellow-600">
+            Edit
+          </button>
+          <button *ngIf="userRole === 'Owner'" (click)="deleteTask(task)"
+                  class="px-2 py-1 rounded bg-red-600 text-white hover:bg-red-700">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Switch to Board View -->
+  <div class="mt-4">
+    <a routerLink="/board" class="text-blue-600 hover:underline">Switch to Board View</a>
+  </div>
+
+  <!-- Task Completion Chart -->
+  <div class="mt-8 max-w-md">
+    <app-task-chart [tasks]="tasks"></app-task-chart>
+  </div>
+</div>
+
+
